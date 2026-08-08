@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAPOLI Pizza - Loading</title>
+    <link rel="stylesheet" href="luxury-background.css">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0505;
+            --primary-red: #8b2e2e;
+            --primary-gold: #d4af37;
+            --text-light: #f5f5f5;
+            --text-muted: #b0b0b0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0f0f 0%, #2d2d2d 50%, #1a0f0f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+        }
+
+        /* ===== SCREEN 1: LOADING ===== */
+        .screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+            pointer-events: none;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        #loading-screen {
+            background: linear-gradient(135deg, #0a0505 0%, #2d2d2d 100%);
+        }
+
+        .loading-container {
+            text-align: center;
+        }
+
+        .logo-animate {
+            font-size: 5rem;
+            margin-bottom: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        .loading-text {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+        }
+
+        .loading-bar-container {
+            width: 200px;
+            height: 4px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-red), var(--primary-gold));
+            animation: loading 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ===== SCREEN 2: WELCOME ===== */
+        #welcome-screen {
+            background: linear-gradient(135deg, #1a0f0f 0%, #3d1f1f 50%, #1a0f0f 100%);
+        }
+
+        .welcome-container {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .welcome-logo {
+            font-size: 4rem;
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            font-size: 3.5rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            line-height: 1.8;
+            margin: 0 auto 50px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== SCREEN 3: DASHBOARD ===== */
+        #dashboard-screen {
+            background: linear-gradient(135deg, #0a0505 0%, #2d2d2d 50%, #1a0f0f 100%);
+        }
+
+        .dashboard-container {
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .dashboard-title {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .dashboard-subtitle {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .nav-button {
+            padding: 15px 35px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-gold);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Georgia', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-button:hover {
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-button.primary {
+            background: linear-gradient(135deg, var(--primary-red), #5a0208);
+            border-color: var(--primary-red);
+            color: var(--text-light);
+        }
+
+        .nav-button.primary:hover {
+            background: linear-gradient(135deg, #a83a3a, #6a0309);
+            color: var(--text-light);
+        }
+
+        .dashboard-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.8;
+            margin: 0 auto;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-container {
+            margin-top: 40px;
+        }
+
+        .continue-btn {
+            padding: 14px 50px;
+            background: linear-gradient(135deg, var(--primary-red), #5a0208);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 46, 46, 0.4);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-container > * {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .dashboard-title { animation-delay: 0.2s; }
+        .dashboard-subtitle { animation-delay: 0.4s; }
+        .dashboard-nav { animation-delay: 0.6s; }
+        .dashboard-text { animation-delay: 0.8s; }
+        .btn-container { animation-delay: 1s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .welcome-title, .dashboard-title {
+                font-size: 2.2rem;
+            }
+
+            .dashboard-nav {
+                gap: 15px;
+            }
+
+            .nav-button {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen 1: Loading -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-container">
+            <div class="logo-animate">🍕</div>
+            <div class="loading-text">NAPOLI</div>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            <div style="color: var(--text-muted); margin-top: 30px; font-size: 0.95rem; letter-spacing: 2px;">
+                LOADING EXPERIENCE...
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Welcome -->
+    <div id="welcome-screen" class="screen">
+        <div class="welcome-container">
+            <div class="welcome-logo">🍕</div>
+            <h1 class="welcome-title">NAPOLI PIZZA</h1>
+            <p class="welcome-subtitle">Authentic Italian Heritage Since 1924</p>
+            <p class="welcome-text">
+                Experience the true taste of Naples. Handcrafted pizzas made with passion, tradition, and the finest ingredients from Italy, now brought to Chennai.
+            </p>
+            <button class="continue-btn" onclick="goToDashboard()">Continue to Experience →</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Dashboard -->
+    <div id="dashboard-screen" class="screen">
+        <div class="dashboard-container">
+            <h1 class="dashboard-title">Welcome to NAPOLI</h1>
+            <p class="dashboard-subtitle">Discover Your Premium Experience</p>
+            
+            <p class="dashboard-text">
+                Choose your journey with us. Explore our exquisite menu, make a reservation, view our gallery, or get in touch with our team.
+            </p>
+
+            <div class="dashboard-nav">
+                <a href="index.html" class="nav-button primary">🏠 Home</a>
+                <a href="menu.html" class="nav-button">🍽️ Menu</a>
+                <a href="reservation.html" class="nav-button">📅 Reserve</a>
+                <a href="gallery.html" class="nav-button">🖼️ Gallery</a>
+                <a href="contact.html" class="nav-button">📧 Contact</a>
+            </div>
+
+            <div class="btn-container">
+                <button class="continue-btn" onclick="window.location.href='../index.html'">Enter NAPOLI → </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timeline of screens
+        let currentScreen = 0;
+        const screens = ['loading-screen', 'welcome-screen', 'dashboard-screen'];
+
+        function showScreen(screenIndex) {
+            // Hide all screens
+            screens.forEach(id => {
+                document.getElementById(id).classList.remove('active');
+            });
+            
+            // Show selected screen
+            if (screenIndex < screens.length) {
+                document.getElementById(screens[screenIndex]).classList.add('active');
+                currentScreen = screenIndex;
+            }
+        }
+
+        function goToDashboard() {
+            showScreen(2);
+        }
+
+        // Auto-advance from loading to welcome after 3.5 seconds
+        setTimeout(() => {
+            showScreen(1);
+        }, 3500);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                if (currentScreen < screens.length - 1) {
+                    showScreen(currentScreen + 1);
+                }
+            }
+            if (e.key === 'ArrowLeft') {
+                if (currentScreen > 0) {
+                    showScreen(currentScreen - 1);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
