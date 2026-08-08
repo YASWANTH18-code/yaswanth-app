@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - NAPOLI Pizza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0505;
+            --primary-red: #8b2e2e;
+            --primary-gold: #d4af37;
+            --text-light: #f5f5f5;
+            --text-muted: #b0b0b0;
+            --border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background: linear-gradient(135deg, rgba(10, 5, 5, 0.98), rgba(26, 15, 15, 0.98));
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            letter-spacing: 3px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .cart-icon:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--primary-gold);
+        }
+
+        .cart-count {
+            background: var(--primary-red);
+            color: var(--primary-gold);
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            background: linear-gradient(135deg, #1a0f0f 0%, #2d2d2d 100%);
+            padding: 150px 20px 50px;
+            margin-top: 80px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-header h1 {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            font-style: italic;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .gallery-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(30, 25, 25, 0.9), rgba(50, 40, 40, 0.9));
+        }
+
+        .gallery-item:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, rgba(139, 46, 46, 0.1), rgba(212, 175, 55, 0.1));
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 46, 46, 0.7);
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .overlay-title {
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        .overlay-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            background: linear-gradient(135deg, #1a0f0f, #2d2d2d);
+            border: 2px solid var(--primary-gold);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--primary-gold);
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-red);
+        }
+
+        .modal-image {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            background: linear-gradient(135deg, rgba(30, 25, 25, 0.9), rgba(50, 40, 40, 0.9));
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 60px 40px;
+            margin: 80px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(10, 5, 5, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .testimonial-rating {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            color: var(--primary-gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, rgba(10, 5, 5, 0.95), rgba(20, 10, 10, 0.95));
+            border-top: 1px solid var(--border-color);
+            padding: 60px 20px 30px;
+            color: var(--text-muted);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        footer h4 {
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header {
+                padding: 120px 20px 40px;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">NAPOLI</span>
+                <span class="logo-subtitle">A Yaswanth Creation</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="reservation.html" class="nav-link">Reserve</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-icon">
+                    <span>🛒</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Gallery</h1>
+        <p>A visual journey through our culinary creations</p>
+    </div>
+
+    <!-- Gallery Container -->
+    <div class="gallery-container">
+        <!-- Pizza Gallery -->
+        <div class="gallery-section">
+            <h2 class="section-title">Our Pizzas</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('Margherita', '🍕', 'Classic Margherita', 'Fresh mozzarella, San Marzano tomatoes, and basil. Perfect simplicity.')">
+                    <div class="gallery-image">🍕</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Margherita</div>
+                        <div class="overlay-text">Classic Italian perfection</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Prosciutto Crudo', '🍖', 'Prosciutto Crudo', 'Premium Italian ham with arugula and truffle oil')">
+                    <div class="gallery-image">🍖</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Prosciutto Crudo</div>
+                        <div class="overlay-text">Premium Italian Ham</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Quattro Formaggi', '🧀', 'Quattro Formaggi', 'Four exquisite cheeses with honey drizzle')">
+                    <div class="gallery-image">🧀</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Quattro Formaggi</div>
+                        <div class="overlay-text">Four Delicious Cheeses</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Carnivore Delight', '🍖', 'Carnivore\'s Delight', 'Prosciutto, bacon, sausage, and meatballs')">
+                    <div class="gallery-image">🍖</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Carnivore's Delight</div>
+                        <div class="overlay-text">Meat Lover's Paradise</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Veggie Supreme', '🌱', 'Veggie Supreme', 'Roasted vegetables and fresh spinach')">
+                    <div class="gallery-image">🌱</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Veggie Supreme</div>
+                        <div class="overlay-text">Garden Fresh Vegetables</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Diavola', '🌶️', 'Diavola', 'Spicy salami with red chili - for heat seekers!')">
+                    <div class="gallery-image">🌶️</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Diavola</div>
+                        <div class="overlay-text">Spicy & Delicious</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restaurant Gallery -->
+        <div class="gallery-section">
+            <h2 class="section-title">Our Restaurant</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('Wood-Fired Oven', '🔥', 'Authentic Wood-Fired Oven', 'Imported from Naples, Italy. 900°C perfection.')">
+                    <div class="gallery-image">🔥</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Wood-Fired Oven</div>
+                        <div class="overlay-text">Imported from Naples</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Dining Ambiance', '✨', 'Elegant Dining Space', 'Luxurious atmosphere perfect for special occasions')">
+                    <div class="gallery-image">✨</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Dining Ambiance</div>
+                        <div class="overlay-text">Elegant & Sophisticated</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Chef at Work', '👨‍🍳', 'Master Craftsmanship', '25+ years of experience in traditional pizza making')">
+                    <div class="gallery-image">👨‍🍳</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Chef at Work</div>
+                        <div class="overlay-text">Culinary Excellence</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Bar & Wine', '🍷', 'Premium Wine Selection', 'Carefully curated wines from Italy')">
+                    <div class="gallery-image">🍷</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Bar & Wine</div>
+                        <div class="overlay-text">Italian Premium Wines</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Private Events', '🎉', 'Perfect for Events', 'Intimate gatherings and celebrations')">
+                    <div class="gallery-image">🎉</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Private Events</div>
+                        <div class="overlay-text">Celebrations & Gatherings</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Team', '🤝', 'Our Dedicated Team', 'Passionate professionals committed to excellence')">
+                    <div class="gallery-image">🤝</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Our Team</div>
+                        <div class="overlay-text">Dedicated Professionals</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desserts Gallery -->
+        <div class="gallery-section">
+            <h2 class="section-title">Desserts & Treats</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('Tiramisu', '🍰', 'Classic Tiramisu', 'Layers of mascarpone and coffee. Pure indulgence.')">
+                    <div class="gallery-image">🍰</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Tiramisu</div>
+                        <div class="overlay-text">Italian Classic</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Panna Cotta', '🍮', 'Silky Panna Cotta', 'Smooth cream custard with berry compote')">
+                    <div class="gallery-image">🍮</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Panna Cotta</div>
+                        <div class="overlay-text">Creamy Elegance</div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal('Gelato', '🍦', 'Premium Gelato', 'Italian gelato in multiple delicious flavors')">
+                    <div class="gallery-image">🍦</div>
+                    <div class="gallery-overlay">
+                        <div class="overlay-title">Gelato</div>
+                        <div class="overlay-text">Italian Ice Cream</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials-section">
+            <h2 class="section-title">What Our Guests Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"The most authentic Neapolitan pizza I've ever had outside of Italy. The crust is perfection!"</div>
+                    <div class="testimonial-author">— Rajesh Kumar, Chennai</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"An absolute gem! Chef Marco's passion for his craft is evident in every bite. We celebrated our anniversary here and it was unforgettable."</div>
+                    <div class="testimonial-author">— Priya & Amit, Chennai</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"The ambiance, the food, the service—everything is exceptional. NAPOLI is now our go-to place for special occasions."</div>
+                    <div class="testimonial-author">— Anaya Sharma, Mumbai</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Finally, real Italian pizza in India! The imported ingredients make all the difference. Absolutely worth the visit."</div>
+                    <div class="testimonial-author">— Marco Villa, Bangalore</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"We did the event catering with NAPOLI and our guests couldn't stop talking about the food. Highly recommended!"</div>
+                    <div class="testimonial-author">— Corporate Event Host, Chennai</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"The Quattro Formaggi with honey drizzle is my new favorite pizza. The Tiramisu for dessert was divine!"</div>
+                    <div class="testimonial-author">— Sophia Mendes, Goa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-image" id="modalImage">🍕</div>
+            <div class="modal-title" id="modalTitle">Pizza Name</div>
+            <div class="modal-text" id="modalText">Description</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Reservations</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Hours</h4>
+                <ul>
+                    <li>Mon - Thu: 11:00 AM - 10:00 PM</li>
+                    <li>Fri - Sat: 11:00 AM - 11:00 PM</li>
+                    <li>Sunday: 12:00 PM - 10:00 PM</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>📞 +91 9876 543210</li>
+                    <li>📧 hello@napoli.in</li>
+                    <li>📍 123 Marina Street, Chennai</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 NAPOLI Pizza. Authentic Italian Heritage. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(name, emoji, title, text) {
+            document.getElementById('modal').classList.add('show');
+            document.getElementById('modalImage').textContent = emoji;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalText').textContent = text;
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>
